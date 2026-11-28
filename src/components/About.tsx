@@ -1,31 +1,25 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { PROFILE } from '../data/content';
-import { SectionHeader } from './SectionHeader';
-import { useRespectfulMotion } from '../motion';
-import './About.css';
-import './SectionHeader.css';
+import { PROFILE, EDUCATION, AVAILABILITY } from '../data/content';
+import { SpecSection } from './SpecSection';
 
-export const About = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
-  const { reduced, transitionSlow } = useRespectfulMotion();
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-  return (
-    <section id="about" className="section">
-      <div className="container container--narrow">
-        <SectionHeader label="02" title="About" />
-        <motion.div
-          ref={ref}
-          className="about__content"
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 30 }}
-          animate={isInView ? (reduced ? { opacity: 1 } : { opacity: 1, y: 0 }) : {}}
-          transition={{ ...transitionSlow, delay: 0.15 }}
-        >
-          <div className="about__accent-bar" />
-          <p className="about__text">{PROFILE.bio}</p>
-        </motion.div>
+export const About = () => (
+  <SpecSection id="about" title="About">
+    <p className="spec__lede">{PROFILE.bio}</p>
+
+    <dl className="spec__facts">
+      <div className="spec__fact">
+        <dt className="spec__fact-label">Based in</dt>
+        <dd className="spec__fact-value">{EDUCATION.location}</dd>
       </div>
-    </section>
-  );
-};
+      <div className="spec__fact">
+        <dt className="spec__fact-label">Studying</dt>
+        <dd className="spec__fact-value">CSE at BUET, class of 2028</dd>
+      </div>
+      <div className="spec__fact">
+        <dt className="spec__fact-label">Available</dt>
+        <dd className="spec__fact-value">{capitalize(AVAILABILITY.replace(/^Open to /, ''))}</dd>
+      </div>
+    </dl>
+  </SpecSection>
+);

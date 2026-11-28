@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Download, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import { ThemeSwitcher } from './ThemeSwitcher';
-import { Magnetic } from './Magnetic';
 import { useRespectfulMotion } from '../motion';
 import resumePdf from '../assets/Shahriar_Alam_Patwary_Resume.pdf';
 import './Navbar.css';
@@ -21,28 +20,23 @@ export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
-  const { reduced, springSlow, fade } = useRespectfulMotion();
+  const { reduced, fade, spring } = useRespectfulMotion();
 
   useEffect(() => {
     let ticking = false;
     let rafId = 0;
 
-    // The scroll handler runs at most once per frame: rect reads + setState
-    // are coalesced into a single rAF instead of firing on every scroll event.
+    // At most one update per frame
     const update = () => {
       ticking = false;
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 8);
 
-      // Determine active section
       const sections = NAV_LINKS.map((l) => l.href.slice(1));
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 120) {
-            setActiveSection(sections[i]);
-            return;
-          }
+        if (el && el.getBoundingClientRect().top <= 120) {
+          setActiveSection(sections[i]);
+          return;
         }
       }
       setActiveSection('');
@@ -61,7 +55,7 @@ export const Navbar = () => {
     };
   }, []);
 
-  // Close the sheet on Escape and on scroll (a menu over a moving page is noise)
+  // Close the sheet on Escape and on scroll
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -77,15 +71,9 @@ export const Navbar = () => {
   }, [menuOpen]);
 
   return (
-    <motion.nav
-      className={`navbar ${scrolled ? 'navbar--scrolled' : ''} ${menuOpen ? 'navbar--menu-open' : ''}`}
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={reduced ? { duration: 0.2 } : { ...springSlow, delay: 0.2 }}
-    >
+    <nav className={`navbar ${scrolled || menuOpen ? 'navbar--scrolled' : ''}`}>
       <div className="navbar__inner container">
-        <a href="#hero" className="navbar__logo" aria-label="Shahriar Alam Patwary">
-          <span className="navbar__logo-dot" />
+        <a href="#hero" className="navbar__logo" aria-label={`${PROFILE.name}, back to top`}>
           <span className="navbar__logo-full">{PROFILE.name}</span>
           <span className="navbar__logo-short">Shahriar Alam</span>
         </a>
@@ -97,31 +85,26 @@ export const Navbar = () => {
                 key={link.href}
                 href={link.href}
                 className={`navbar__link ${activeSection === link.href.slice(1) ? 'navbar__link--active' : ''}`}
+                aria-current={activeSection === link.href.slice(1) ? 'location' : undefined}
               >
                 {link.label}
               </a>
             ))}
           </div>
 
-          <Magnetic strength={0.3}>
-            <a
-              href={resumePdf}
-              download="Shahriar_Alam_Patwary_Resume.pdf"
-              className="navbar__resume-btn"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Download Resume"
-            >
-              <Download size={13} />
-              <span>Resume</span>
-            </a>
-          </Magnetic>
+          <ThemeSwitcher />
 
-          <Magnetic strength={0.3}>
-            <ThemeSwitcher />
-          </Magnetic>
+          <a
+            href={resumePdf}
+            download="Shahriar_Alam_Patwary_Resume.pdf"
+            className="btn btn--secondary btn--sm navbar__resume-btn"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Download size={14} strokeWidth={1.75} />
+            <span>Resume</span>
+          </a>
 
-          {/* Mobile only — hamburger lives in the capsule */}
           <button
             className="navbar__menu-btn"
             onClick={() => setMenuOpen((o) => !o)}
@@ -129,20 +112,19 @@ export const Navbar = () => {
             aria-controls="navbar-menu-sheet"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            {menuOpen ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
           </button>
         </div>
 
-        {/* Mobile menu sheet — glass panel under the capsule */}
         <AnimatePresence>
           {menuOpen && (
             <motion.div
               id="navbar-menu-sheet"
               className="navbar__sheet"
-              initial={reduced ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.97 }}
-              animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
-              transition={reduced ? fade : springSlow}
+              initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -6 }}
+              animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -6 }}
+              transition={reduced ? fade : spring}
             >
               {NAV_LINKS.map((link) => (
                 <a
@@ -162,13 +144,13 @@ export const Navbar = () => {
                 rel="noreferrer"
                 onClick={() => setMenuOpen(false)}
               >
-                <Download size={14} />
-                <span>Download Resume</span>
+                <Download size={16} strokeWidth={1.5} />
+                <span>Download resume</span>
               </a>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
-    </motion.nav>
+    </nav>
   );
 };

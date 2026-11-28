@@ -1,112 +1,135 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap');
 
 /* ============================================
-   DESIGN TOKENS — "Warm Noir" Palette
+   DESIGN TOKENS
+   Restraint from unslop, craft from Apple:
+   neutral graphite, one clear blue, the system face
+   with optical sizing, no mono, depth from material.
    ============================================ */
 :root {
-  /* Backgrounds */
-  --bg-primary: #0C0C0E;
-  --bg-surface: #141416;
-  --bg-elevated: #1C1C20;
+  /* Neutral ramp — graphite, no tint */
+  --bg-deep: #000000;
+  --bg-primary: #000000;
+  --bg-surface: #161617;
+  --bg-surface-hover: #1f1f21;
+  --bg-elevated: #2a2a2d;
+  --bg-card: #161617;
 
-  /* Text */
-  --text-primary: #F0EDE8;
-  --text-secondary: #9B978F;
-  --text-muted: #5C5A55;
+  --text-primary: #f5f5f7;
+  --text-secondary: #b8b8bd;
+  --text-muted: #8e8e93;
 
-  /* Accent */
-  --accent: #C8A97E;
-  --accent-hover: #D4BA95;
-  --accent-glow: rgba(200, 169, 126, 0.12);
-  --accent-rgb: 200, 169, 126;
+  /* Accent — one clear blue. Fill for the primary action, ink for links */
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-ink: #2997ff;
+  --on-accent: #ffffff;
+  --accent-rgb: 0, 113, 227;
+  --accent-soft: rgba(41, 151, 255, 0.14);
 
-  /* Borders */
-  --border: #2A2A2E;
-  --border-hover: #3A3A3E;
+  /* Recognition — a warm counterpoint to the blue. Awards and placings only */
+  --award: #ffb340;
+  --award-soft: rgba(255, 159, 10, 0.14);
 
-  /* Surfaces */
-  --bg-card: #141416;
+  --positive: #30d158;
 
-  /* Translucent materials (lighter glass = higher hierarchy) */
-  --glass: rgba(18, 18, 24, 0.78);
-  --glass-strong: rgba(12, 12, 14, 0.85);
-  --glass-border: rgba(255, 255, 255, 0.08);
+  /* Hairlines — primary text at low opacity */
+  --hairline: rgba(245, 245, 247, 0.10);
+  --hairline-strong: rgba(245, 245, 247, 0.18);
+  /* Bright top edge — light catching a raised material */
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --border: rgba(245, 245, 247, 0.10);
+  --border-hover: rgba(245, 245, 247, 0.20);
 
-  /* Shadows — deeper on dark, tighter on light */
-  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.4);
-  --shadow-floating: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 20px rgba(0, 0, 0, 0.4);
+  /* Material — translucent chrome that content scrolls under */
+  --glass: rgba(10, 10, 11, 0.72);
+  --glass-strong: rgba(22, 22, 24, 0.88);
+  --glass-border: rgba(245, 245, 247, 0.08);
 
-  /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  /* Depth — dark: surface steps; floating layers get one soft shadow */
+  --shadow-card: none;
+  --shadow-floating: 0 24px 48px rgba(0, 0, 0, 0.5);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
-  /* Hairline — the quiet inner border of raised surfaces */
-  --hairline: rgba(240, 237, 232, 0.07);
-  --hairline-strong: rgba(240, 237, 232, 0.12);
+  /* System face first (SF on Apple devices), Inter with optical sizes elsewhere */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  /* Retired: figures use tabular sans numerals instead of a mono face */
+  --font-mono: var(--font-sans);
 
-  /* Spacing scale */
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-2xl: 3rem;
-  --space-3xl: 4rem;
-  --space-4xl: 6rem;
-  --space-5xl: 8rem;
+  /* Spacing — 4px grid */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-12: 12px;
+  --space-md: 16px;
+  --space-20: 20px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
 
   /* Layout */
-  --content-max-width: 1080px;
-  --content-narrow: 760px;
-  --nav-height: 60px;
+  --content-max-width: 1120px;
+  --content-narrow: 720px;
+  --nav-height: 56px;
 
-  /* Transitions */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Motion — CSS uses one curve; JS uses critically damped springs (motion.ts) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 150ms;
-  --duration-normal: 300ms;
-  --duration-slow: 500ms;
+  --duration-normal: 200ms;
+  --duration-slow: 400ms;
 
-  /* Border radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  /* Radius — continuous, generous on large surfaces */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-full: 9999px;
 }
 
 /* ============================================
-   LIGHT MODE — warm paper, matching Warm Noir
-   Applied via data-mode on <html> (theme.ts).
-   Tokens not overridden here carry over.
+   LIGHT MODE
    ============================================ */
 [data-mode='light'] {
-  --bg-primary: #F7F5F0;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #EFEEE9;
-  --bg-card: #FFFFFF;
+  --bg-deep: #e8e8ed;
+  --bg-primary: #f5f5f7;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #ffffff;
+  --bg-elevated: #e8e8ed;
+  --bg-card: #ffffff;
 
-  --text-primary: #1C1A17;
-  --text-secondary: #57544E;
-  --text-muted: #8F8B82;
+  --text-primary: #1d1d1f;
+  --text-secondary: #48484c;
+  --text-muted: #6e6e73;
 
-  --accent: #A67C4E;
-  --accent-hover: #8A6538;
-  --accent-glow: rgba(166, 124, 78, 0.16);
-  --accent-rgb: 166, 124, 78;
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-ink: #0066cc;
+  --on-accent: #ffffff;
+  --accent-rgb: 0, 113, 227;
+  --accent-soft: rgba(0, 102, 204, 0.08);
 
-  --border: #DDDAD2;
-  --border-hover: rgba(0, 0, 0, 0.28);
+  --award: #b25000;
+  --award-soft: rgba(255, 149, 0, 0.13);
 
-  --glass: rgba(255, 255, 255, 0.70);
-  --glass-strong: rgba(255, 255, 255, 0.84);
-  --glass-border: rgba(20, 18, 14, 0.08);
+  --positive: #248a3d;
 
-  --shadow-card: 0 8px 24px rgba(48, 42, 32, 0.12);
-  --shadow-floating: 0 16px 40px rgba(48, 42, 32, 0.18), 0 2px 8px rgba(48, 42, 32, 0.08);
+  --hairline: rgba(29, 29, 31, 0.10);
+  --hairline-strong: rgba(29, 29, 31, 0.18);
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --border: rgba(29, 29, 31, 0.10);
+  --border-hover: rgba(29, 29, 31, 0.22);
 
-  --hairline: rgba(28, 26, 23, 0.07);
-  --hairline-strong: rgba(28, 26, 23, 0.14);
+  --glass: rgba(245, 245, 247, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(29, 29, 31, 0.08);
+
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04);
+  --shadow-floating: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 /* ============================================
@@ -129,8 +152,10 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.47;
+  font-optical-sizing: auto;
+  font-feature-settings: 'cv11', 'ss01';
   color: var(--text-secondary);
   background-color: var(--bg-primary);
   font-optical-sizing: auto;
@@ -142,9 +167,9 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   color: var(--text-primary);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   font-optical-sizing: auto;
 }
 
@@ -177,9 +202,60 @@ button {
 }
 
 button:active:not(:disabled),
-.tag:active,
-a.pill:active {
-  transform: scale(0.97);
+a.btn:active {
+  transform: scale(0.98);
+}
+
+/* ============================================
+   BUTTONS — one primary, one secondary
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 400;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform 100ms var(--ease-out);
+}
+
+.btn--primary {
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow: var(--highlight);
+}
+
+.btn--primary:hover {
+  color: var(--on-accent);
+  background: var(--accent-hover);
+}
+
+.btn--secondary {
+  color: var(--accent-ink);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--accent-ink);
+}
+
+.btn--secondary:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.btn--sm {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 14px;
+  gap: 6px;
+  border-radius: var(--radius-full);
 }
 
 /* ============================================
@@ -197,12 +273,12 @@ a.pill:active {
   top: var(--space-sm);
   left: var(--space-sm);
   z-index: 200;
-  padding: 0.45rem 0.9rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--bg-primary);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--on-accent);
   background: var(--accent);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   transform: translateY(calc(-100% - 12px));
   transition: transform var(--duration-fast) var(--ease-out);
 }
@@ -226,7 +302,7 @@ html.theme-fade *::after {
    ============================================ */
 ::selection {
   background: var(--accent);
-  color: var(--bg-primary);
+  color: var(--on-accent);
 }
 
 /* ============================================
@@ -272,31 +348,12 @@ html.theme-fade *::after {
   max-width: var(--content-narrow);
 }
 
-/* Ambient vignette — one static layer, no canvas, no motion.
-   A faint accent spotlight sits behind the hero only (see Hero.css). */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(var(--accent-rgb), 0.05), transparent 60%),
-    radial-gradient(ellipse 100% 70% at 50% 115%, rgba(0, 0, 0, 0.35), transparent 60%);
-}
-
-[data-mode='light'] body::before {
-  background:
-    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(var(--accent-rgb), 0.06), transparent 60%),
-    radial-gradient(ellipse 100% 70% at 50% 115%, rgba(48, 42, 32, 0.04), transparent 60%);
-}
-
 /* ============================================
    SECTION STYLES
    ============================================ */
 .section {
-  padding-top: var(--space-5xl);
-  padding-bottom: var(--space-5xl);
+  padding-top: var(--space-4xl);
+  padding-bottom: var(--space-4xl);
 }
 
 .section-divider {
@@ -339,45 +396,35 @@ body::before {
   position: absolute;
   bottom: -2px;
   left: 0;
-  width: 0;
+  width: 100%;
   height: 1px;
-  background: var(--accent);
-  transition: width var(--duration-normal) var(--ease-out);
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-normal) var(--ease-out);
 }
 
 .link-underline:hover::after {
-  width: 100%;
+  transform: scaleX(1);
 }
 
-/* Tag / pill style */
+/* Tag — a small label, not a control */
 .tag {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: 2px 10px;
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 400;
   color: var(--text-secondary);
   background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-full);
-  transition: all var(--duration-fast) var(--ease-out);
+  border-radius: var(--radius-sm);
   white-space: nowrap;
-}
-
-.tag:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-glow);
 }
 
 /* ============================================
    RESPONSIVE
    ============================================ */
 @media (max-width: 768px) {
-  :root {
-    --space-5xl: 5rem;
-  }
-
   .section {
     padding-top: var(--space-3xl);
     padding-bottom: var(--space-3xl);
@@ -413,24 +460,26 @@ body::before {
 
 @media (prefers-reduced-transparency: reduce) {
   :root {
-    --glass: rgba(18, 18, 24, 0.97);
-    --glass-strong: rgba(12, 12, 14, 0.99);
+    --glass: rgba(10, 10, 11, 0.98);
+    --glass-strong: #161618;
   }
 
   [data-mode='light'] {
-    --glass: rgba(255, 255, 255, 0.97);
-    --glass-strong: #FFFFFF;
+    --glass: rgba(245, 245, 247, 0.98);
+    --glass-strong: #ffffff;
   }
 }
 
 @media (prefers-contrast: more) {
   :root {
-    --border: rgba(240, 237, 232, 0.45);
-    --text-secondary: #D0CCC5;
+    --border: rgba(245, 245, 247, 0.45);
+    --hairline: rgba(245, 245, 247, 0.3);
+    --text-secondary: #d2d2d7;
   }
 
   [data-mode='light'] {
-    --border: rgba(28, 26, 23, 0.5);
-    --text-secondary: #3A3833;
+    --border: rgba(29, 29, 31, 0.5);
+    --hairline: rgba(29, 29, 31, 0.3);
+    --text-secondary: #424245;
   }
 }

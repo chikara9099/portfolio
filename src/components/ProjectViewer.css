@@ -47,8 +47,6 @@
 .project-viewer__title {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
@@ -69,16 +67,16 @@
   width: 30px;
   height: 30px;
   flex-shrink: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  background: rgba(var(--accent-rgb), 0.08);
+  background: var(--bg-elevated);
   border: 1px solid var(--glass-border);
-  transition: all var(--duration-fast) var(--ease-out);
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
 }
 
 .project-viewer__close:hover {
   color: var(--text-primary);
-  background: rgba(var(--accent-rgb), 0.16);
+  background: var(--bg-elevated);
 }
 
 .project-viewer__stage {
@@ -143,8 +141,16 @@
 
 .project-viewer__nav {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  /* Centred with auto margins, NOT translateY(-50%): the global press rule
+     sets transform: scale(), which would wipe the translate and make the
+     button jump ~21px mid-press — the release then misses it and no click fires. */
+  top: 0;
+  bottom: 0;
+  margin-block: auto;
+  touch-action: manipulation; /* no double-tap zoom delay on rapid taps */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
   /* Explicit stacking — the arrows must win over the image wrapper and its
      framer-animated layers, even mid-transition. */
   z-index: 5;
@@ -153,17 +159,25 @@
   justify-content: center;
   width: 42px;
   height: 42px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   color: var(--text-primary);
   background: var(--glass);
   backdrop-filter: blur(12px) saturate(180%);
   -webkit-backdrop-filter: blur(12px) saturate(180%);
   border: 1px solid var(--glass-border);
-  transition: all var(--duration-fast) var(--ease-out);
+  border-radius: 50%;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform 100ms var(--ease-out);
 }
 
 .project-viewer__nav:hover {
-  background: rgba(var(--accent-rgb), 0.16);
+  background: var(--bg-elevated);
+}
+
+/* Press feedback that is safe: the button has no positional transform to lose */
+.project-viewer__nav:active {
+  transform: scale(0.92);
 }
 
 .project-viewer__nav--prev {

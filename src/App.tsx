@@ -22,7 +22,7 @@ function App() {
         {/* Scroll Progress Telemetry Bar */}
         <ScrollProgress />
 
-        {/* Main Page Layout — Zen Spotlight: quiet stage, evidence leads */}
+        {/* Main page layout */}
         <div className="main-content" id="main-content">
           <Navbar />
           <Hero />
@@ -33,11 +33,11 @@ function App() {
           <LeadershipResearch />
           <Contact />
 
-          {/* Wayfinding: mini-nav + status + back to top */}
+          {/* Wayfinding: mini-nav + back to top */}
           <Footer />
         </div>
 
-        {/* Secret Konami Code Easter Egg (↑ ↑ ↓ ↓ ← → ← → B A) */}
+        {/* Konami code easter egg */}
         <KonamiCode />
       </div>
     </ToastProvider>

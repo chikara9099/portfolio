@@ -31,6 +31,15 @@ export const springSlow: Transition = {
   duration: 0.55,
 };
 
+/**
+ * Momentum projection — Apple's exponential-decay form from
+ * "Designing Fluid Interfaces". Returns how far (px) a release velocity
+ * (px/s) carries before coming to rest. 0.998 ≈ scroll feel.
+ */
+export function project(velocity: number, decelerationRate = 0.998): number {
+  return ((velocity / 1000) * decelerationRate) / (1 - decelerationRate);
+}
+
 /** Reduced-motion cross-fade — comprehension preserved, no movement */
 export const fade: Transition = { duration: 0.2, ease: 'linear' };
 

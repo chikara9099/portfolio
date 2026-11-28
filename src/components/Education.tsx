@@ -1,101 +1,68 @@
-import { useState, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { GraduationCap, MapPin, Calendar, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronRight } from 'lucide-react';
 import { EDUCATION } from '../data/content';
-import { SectionHeader } from './SectionHeader';
 import { CourseworkModal } from './CourseworkModal';
 import { COURSEWORK_DETAILS } from '../data/courseworkDetails';
 import type { CourseDetail } from '../data/courseworkDetails';
-import { useRespectfulMotion } from '../motion';
-import { SpotlightCard } from './SpotlightCard';
+import { SpecSection } from './SpecSection';
 import './Education.css';
-import './SectionHeader.css';
 
 export const Education = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
-  const { reduced, transitionSlow } = useRespectfulMotion();
   const [selectedCourse, setSelectedCourse] = useState<CourseDetail | null>(null);
 
-  const handleCourseClick = (courseName: string) => {
-    const detail = COURSEWORK_DETAILS[courseName] || {
-      title: courseName,
-      focus: "Comprehensive curriculum at the Department of Computer Science & Engineering, BUET.",
-      highlights: ["Rigorous theoretical foundations and laboratory sessions"],
-      tools: ["BUET CSE"],
-    };
-    setSelectedCourse(detail);
+  const openCourse = (courseName: string) => {
+    setSelectedCourse(
+      COURSEWORK_DETAILS[courseName] || {
+        title: courseName,
+        focus: 'Comprehensive curriculum at the Department of Computer Science & Engineering, BUET.',
+        highlights: ['Rigorous theoretical foundations and laboratory sessions'],
+        tools: ['BUET CSE'],
+      },
+    );
   };
 
   return (
-    <section id="education" className="section">
-      <div className="container">
-        <SectionHeader label="04" title="Education" />
-        <motion.div
-          ref={ref}
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 25 }}
-          animate={isInView ? (reduced ? { opacity: 1 } : { opacity: 1, y: 0 }) : {}}
-          transition={{ ...transitionSlow, delay: 0.15 }}
-        >
-          <SpotlightCard className="education__spot">
-            <div className="education__card">
-            <div className="education__header">
-              <div className="education__icon-wrap">
-                <GraduationCap size={24} />
-              </div>
-              <div>
-                <h3 className="education__institution">{EDUCATION.institution}</h3>
-                <p className="education__degree">{EDUCATION.degree}</p>
-              </div>
-            </div>
+    <>
+      <SpecSection id="education" title="Education">
+        <div className="spec__block">
+          <h3 className="spec__subhead">{EDUCATION.institution}</h3>
+          <p className="edu__degree">{EDUCATION.degree}</p>
 
-            <div className="education__meta">
-              <div className="education__meta-item">
-                <span className="education__meta-label">CGPA</span>
-                <span className="education__meta-value education__cgpa">{EDUCATION.cgpa}</span>
-              </div>
-              <div className="education__meta-item">
-                <MapPin size={14} className="education__meta-icon" />
-                <span className="education__meta-value">{EDUCATION.location}</span>
-              </div>
-              <div className="education__meta-item">
-                <Calendar size={14} className="education__meta-icon" />
-                <span className="education__meta-value">{EDUCATION.graduation}</span>
-              </div>
+          <dl className="spec__facts">
+            <div className="spec__fact">
+              <dt className="spec__fact-label">CGPA</dt>
+              <dd className="spec__fact-value">{EDUCATION.cgpa}</dd>
             </div>
+            <div className="spec__fact">
+              <dt className="spec__fact-label">Graduation</dt>
+              <dd className="spec__fact-value">{EDUCATION.graduation}</dd>
+            </div>
+            <div className="spec__fact">
+              <dt className="spec__fact-label">Location</dt>
+              <dd className="spec__fact-value">{EDUCATION.location}</dd>
+            </div>
+          </dl>
+        </div>
 
-            <div className="education__coursework">
-              <div className="education__coursework-header">
-                <h4 className="education__coursework-label">Key Coursework</h4>
-                <span className="education__coursework-hint">
-                  <Sparkles size={11} style={{ display: 'inline', marginRight: '4px', color: 'var(--accent)' }} />
-                  Click subject for syllabus &amp; systems built
-                </span>
-              </div>
-              <div className="education__tags">
-                {EDUCATION.coursework.map((course) => (
-                  <button
-                    key={course}
-                    className="education__course-btn"
-                    onClick={() => handleCourseClick(course)}
-                    title={`Inspect ${course} curriculum & lab work`}
-                  >
-                    <span>{course}</span>
-                    <span className="education__course-icon">↗</span>
-                  </button>
-                ))}
-              </div>
-            </div>
+        <div className="spec__block">
+          <div className="edu__course-head">
+            <h3 className="spec__subhead">Key coursework</h3>
+            <p className="edu__hint">Select a course to see what it covered and what I built</p>
           </div>
-          </SpotlightCard>
-        </motion.div>
-      </div>
+          <ul className="edu__courses">
+            {EDUCATION.coursework.map((course) => (
+              <li key={course}>
+                <button type="button" className="edu__course" onClick={() => openCourse(course)}>
+                  <span>{course}</span>
+                  <ChevronRight size={16} strokeWidth={2} aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </SpecSection>
 
-      {/* Interactive Coursework Modal */}
-      <CourseworkModal
-        course={selectedCourse}
-        onClose={() => setSelectedCourse(null)}
-      />
-    </section>
+      <CourseworkModal course={selectedCourse} onClose={() => setSelectedCourse(null)} />
+    </>
   );
 };

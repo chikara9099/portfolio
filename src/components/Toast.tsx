@@ -26,7 +26,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       {children}
       {toast.visible && (
         <div className="toast-hud" role="alert">
-          <CheckCircle2 size={16} className="toast-hud__icon" />
+          <CheckCircle2 size={16} strokeWidth={1.5} className="toast-hud__icon" />
           <span className="toast-hud__message">{toast.message}</span>
         </div>
       )}

@@ -1,81 +1,72 @@
 /* ============================================
-   NAVBAR — floating glass capsule (Zen Spotlight)
+   NAVBAR — full-width bar, transparent at the top,
+   a quiet surface with a hairline once scrolled
    ============================================ */
 .navbar {
   position: fixed;
-  top: 0.75rem;
-  /* No transform centering — framer-motion owns `transform` on this node
-     (it animates y), which would wipe out a translateX(-50%) shift. */
+  top: 0;
   left: 0;
   right: 0;
-  margin-inline: auto;
-  width: min(var(--content-max-width), calc(100% - 1.5rem));
-  height: 3.5rem;
+  height: var(--nav-height);
   z-index: 100;
   display: flex;
   align-items: center;
-  border-radius: var(--radius-full);
+  /* Translucent material: content scrolls underneath, structure without weight */
   background: var(--glass);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: inset 0 0 0 1px var(--glass-border);
-  transition: background var(--duration-normal) var(--ease-out),
-              box-shadow var(--duration-normal) var(--ease-out);
+  box-shadow: inset 0 -1px 0 transparent;
+  transition: box-shadow var(--duration-normal) var(--ease-out);
 }
 
-.navbar--scrolled {
-  background: var(--glass-strong);
-  box-shadow:
-    inset 0 0 0 1px var(--glass-border),
-    var(--shadow-floating);
+/* Scroll edge effect, not a hard divider: a short fade appears under the
+   bar only once content actually runs beneath it */
+.navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+  background: linear-gradient(var(--glass), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-normal) var(--ease-out);
 }
 
-/* Sheet open → the capsule keeps its solid glass state regardless of scroll */
-.navbar--menu-open {
-  background: var(--glass-strong);
-  box-shadow:
-    inset 0 0 0 1px var(--glass-border),
-    var(--shadow-floating);
+.navbar--scrolled::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .navbar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg-primary);
+  }
 }
 
 .navbar__inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
   gap: var(--space-md);
-  /* Capsule padding — tighter than a page container */
-  padding-left: var(--space-lg);
-  padding-right: var(--space-sm);
 }
 
 .navbar__logo {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 17px;
   font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
   color: var(--text-primary);
-  letter-spacing: -0.01em;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .navbar__logo:hover {
-  color: var(--accent);
-}
-
-.navbar__logo-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
-  flex-shrink: 0;
-}
-
-.navbar__logo-full {
-  display: inline;
+  color: var(--text-primary);
+  opacity: 0.8;
 }
 
 .navbar__logo-short {
@@ -100,107 +91,64 @@
 .navbar__links {
   display: flex;
   align-items: center;
-  gap: var(--space-lg);
+  gap: var(--space-xs);
+  margin-right: var(--space-sm);
 }
 
 .navbar__link {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  position: relative;
-  padding-bottom: 2px;
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.navbar__link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--accent);
-  transition: width var(--duration-normal) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--space-12);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 
 .navbar__link:hover {
   color: var(--text-primary);
 }
 
-.navbar__link:hover::after {
-  width: 100%;
-}
-
 .navbar__link--active {
-  color: var(--accent);
-}
-
-.navbar__link--active::after {
-  width: 100%;
-}
-
-.navbar__resume-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.85rem;
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 500;
   color: var(--text-primary);
-  background: transparent;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-full);
-  text-decoration: none;
-  transition: all var(--duration-fast) var(--ease-out);
 }
 
-.navbar__resume-btn:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-glow);
-  transform: translateY(-1px);
-}
-
-/* ⌘K trigger — removed; the site is short enough to scroll on its own. */
-
-/* Mobile menu button + sheet — appear only below 720px.
-   Kept clearly visible: dark glass swallows hairline chrome. */
 .navbar__menu-btn {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   color: var(--text-primary);
-  background: var(--accent-glow);
-  border: 1px solid rgba(var(--accent-rgb), 0.28);
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  transition: all var(--duration-fast) var(--ease-out);
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    transform 100ms var(--ease-out);
   flex-shrink: 0;
 }
 
 .navbar__menu-btn:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-glow);
+  background: var(--bg-elevated);
 }
 
 .navbar__sheet {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  left: 0;
-  right: 0;
+  top: calc(100% + var(--space-sm));
+  left: var(--space-md);
+  right: var(--space-md);
   display: flex;
   flex-direction: column;
   padding: var(--space-sm);
   background: var(--glass-strong);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong), var(--shadow-floating);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-floating);
+  transform-origin: top right;   /* grows from the menu button that opened it */
   z-index: 110;
 }
 
@@ -208,33 +156,32 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  min-height: 48px;
-  padding: 0.6rem var(--space-md);
-  font-size: 0.95rem;
-  font-weight: 500;
+  min-height: 44px;
+  padding: 0 var(--space-12);
+  font-size: 15px;
   color: var(--text-secondary);
-  border-radius: var(--radius-md);
-  text-decoration: none;
-  transition: all var(--duration-fast) var(--ease-out);
+  border-radius: var(--radius-sm);
+  transition: color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 
-.navbar__sheet-link:hover,
-.navbar__sheet-link:active {
-  color: var(--accent);
-  background: rgba(var(--accent-rgb), 0.08);
+.navbar__sheet-link:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
 }
 
 .navbar__sheet-link--active {
-  color: var(--accent);
+  color: var(--text-primary);
 }
 
 .navbar__sheet-link--resume {
   margin-top: var(--space-xs);
-  border-top: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 var(--hairline);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   color: var(--text-primary);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .navbar__links {
     display: none;
   }
@@ -247,11 +194,5 @@
 @media (max-width: 600px) {
   .navbar__resume-btn {
     display: none;
-  }
-}
-
-@media (max-width: 480px) {
-  .navbar__link {
-    font-size: 0.8rem;
   }
 }

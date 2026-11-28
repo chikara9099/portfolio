@@ -1,11 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import { applyMode, getMode } from './utils/theme'
+import { initMode } from './utils/theme'
 import App from './App.tsx'
 
-// Apply the persisted color mode (auto/light/dark) before first paint
-applyMode(getMode())
+// Apply the persisted color mode (system/light/dark) before first paint
+initMode()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1,173 +1,75 @@
-/* The education card content — surface comes from the SpotlightCard wrapper */
-.education__card {
-  padding: var(--space-2xl);
-  display: flex;
-  flex-direction: column;
-}
-
-@media (max-width: 640px) {
-  .education__card {
-    padding: var(--space-xl);
-  }
-}
-
-.education__header {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-lg);
-  margin-bottom: var(--space-xl);
-}
-
-.education__icon-wrap {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-md);
-  background: var(--accent-glow);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: inset 0 0 0 1px var(--hairline);
-}
-
-.education__institution {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
-  color: var(--text-primary);
-  letter-spacing: -0.025em;
-  line-height: 1.3;
-  margin-bottom: var(--space-xs);
-}
-
-.education__degree {
-  font-size: 0.95rem;
+.edu__degree {
+  margin-top: var(--space-xs);
+  font-size: 17px;
+  line-height: 1.47;
   color: var(--text-secondary);
 }
 
-.education__meta {
+.edu__course-head {
   display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--space-xl);
-  margin-bottom: var(--space-xl);
-  padding-bottom: var(--space-xl);
-  border-bottom: 1px solid var(--hairline);
+  gap: var(--space-xs) var(--space-lg);
+  margin-bottom: var(--space-sm);
 }
 
-.education__meta-item {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.education__meta-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.education__meta-value {
-  font-size: 0.9rem;
+.edu__hint {
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
-.education__meta-icon {
-  color: var(--text-muted);
+/* Two-column list of tappable rows. Separators live on the <li>, so the
+   button can bleed past the column edge as a rounded hover surface. */
+.edu__courses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-xl);
 }
 
-.education__cgpa {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--accent);
-  font-size: 1.05rem;
+.edu__courses li {
+  box-shadow: inset 0 -1px 0 var(--hairline);
+  padding: 4px 0;
 }
 
-.education__coursework {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.education__coursework-header {
+.edu__course {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
+  gap: var(--space-12);
+  width: calc(100% + 2 * var(--space-12));
+  margin-inline: calc(-1 * var(--space-12));
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-12);
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform 100ms var(--ease-out);
 }
 
-.education__coursework-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
+.edu__course svg {
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
-.education__coursework-hint {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  letter-spacing: 0.02em;
+.edu__course:hover {
+  background: var(--bg-surface);
+  box-shadow: var(--edge-light);
 }
 
-.education__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
+.edu__course:hover svg {
+  color: var(--accent-ink);
+  transform: translateX(3px);
 }
 
-.education__course-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.775rem;
-  color: var(--text-secondary);
-  background: var(--bg-elevated);
-  box-shadow: inset 0 0 0 1px var(--hairline);
-  border: none;
-  padding: 0.35rem 0.8rem;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all var(--duration-fast) var(--ease-out);
-}
-
-.education__course-btn:hover {
-  color: var(--accent);
-  background: var(--accent-glow);
-  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.35), 0 4px 15px rgba(var(--accent-rgb), 0.15);
-  transform: translateY(-2px);
-}
-
-.education__course-icon {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-.education__course-btn:hover .education__course-icon {
-  color: var(--accent);
-  transform: translate(2px, -2px);
-}
-
-@media (max-width: 768px) {
-  .education__card {
-    padding: var(--space-xl);
-  }
-
-  .education__header {
-    flex-direction: column;
-    gap: var(--space-md);
-  }
-
-  .education__meta {
-    flex-direction: column;
-    gap: var(--space-md);
+@media (max-width: 640px) {
+  .edu__courses {
+    grid-template-columns: 1fr;
   }
 }
