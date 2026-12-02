@@ -1,41 +1,20 @@
 import { ArrowUp } from 'lucide-react';
 import { PROFILE } from '../data/content';
-import { playBlip } from '../utils/sound';
-import './Footer.css';
+import { Socials } from './Socials';
 
-const FOOTER_LINKS = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Education', href: '#education' },
-  { label: 'Leadership', href: '#leadership-research' },
-  { label: 'Contact', href: '#contact' },
-];
-
-/** Wayfinding: name, mini-nav, back to top. */
-export const Footer = () => {
-  const year = new Date().getFullYear();
-
-  return (
-    <footer className="footer">
-      <div className="container footer__inner">
-        <span className="footer__copy">
-          © {year} {PROFILE.name}
-        </span>
-
-        <nav className="footer__nav" aria-label="Footer">
-          {FOOTER_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="footer__link" onClick={() => playBlip(1100)}>
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <a href="#hero" className="footer__link footer__top" onClick={() => playBlip(1100)}>
-          Back to top
-          <ArrowUp size={14} strokeWidth={1.5} aria-hidden />
-        </a>
-      </div>
-    </footer>
-  );
-};
+export const Footer = () => (
+  <footer className="row foot">
+    <a className="foot__logo" href="#hero">
+      &lt;/&gt; Shahriar Alam
+    </a>
+    <p className="foot__copy">
+      © {new Date().getFullYear()} {PROFILE.name}
+    </p>
+    <div className="foot__social">
+      <Socials iconSize={13} />
+      <a className="btn-square btn-square--pink" href="#hero" aria-label="Back to top">
+        <ArrowUp size={13} strokeWidth={2.5} aria-hidden />
+      </a>
+    </div>
+  </footer>
+);

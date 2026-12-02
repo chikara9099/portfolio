@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
-import { Sparkles, X, Zap } from 'lucide-react';
+import { X, Zap } from 'lucide-react';
 import { playOverdriveFanfare } from '../utils/sound';
 import './KonamiCode.css';
 
@@ -128,7 +128,7 @@ export const KonamiCode = ({
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const colors = ['#38bdf8', '#818cf8', '#34d399', '#f59e0b', '#ec4899', '#f43f5e', '#a855f7'];
+    const colors = ['#c4f053', '#ff7e9d', '#7b53f4', '#0a0a0a'];
     const particles: Particle[] = [];
 
     // Spawn 140 celebratory particles
@@ -185,7 +185,6 @@ export const KonamiCode = ({
       <canvas ref={canvasRef} className="overdrive-canvas" />
 
       <div className="overdrive-banner">
-        <div className="overdrive-banner__glow" />
         <div className="overdrive-banner__content">
           <div className="overdrive-banner__icon-wrap">
             <Zap className="overdrive-banner__zap" size={20} />
@@ -198,7 +197,6 @@ export const KonamiCode = ({
               100% Core Power Unlocked · All Systems Operating at Maximum Frequency
             </div>
           </div>
-          <Sparkles className="overdrive-banner__sparkle" size={20} />
           <button
             className="overdrive-banner__close"
             onClick={() => {

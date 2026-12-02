@@ -10,36 +10,28 @@ import { Footer } from './components/Footer';
 import { ScrollProgress } from './components/ScrollProgress';
 import { KonamiCode } from './components/KonamiCode';
 import { ToastProvider } from './components/Toast';
-import './App.css';
 
 function App() {
   return (
     <ToastProvider>
-      <div className="app">
-        {/* Skip link — first tab stop for keyboard users */}
-        <a href="#main-content" className="skip-link">Skip to content</a>
-
-        {/* Scroll Progress Telemetry Bar */}
-        <ScrollProgress />
-
-        {/* Main page layout */}
-        <div className="main-content" id="main-content">
-          <Navbar />
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+      <ScrollProgress />
+      <div className="frame">
+        <Navbar />
+        <main id="main-content">
           <Hero />
           <Projects />
-          <About />
           <Skills />
+          <About />
           <Education />
           <LeadershipResearch />
           <Contact />
-
-          {/* Wayfinding: mini-nav + back to top */}
-          <Footer />
-        </div>
-
-        {/* Konami code easter egg */}
-        <KonamiCode />
+        </main>
+        <Footer />
       </div>
+      <KonamiCode />
     </ToastProvider>
   );
 }

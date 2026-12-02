@@ -1,0 +1,426 @@
+/* The Stage: the one soft, dreamy panel. Gradients and soft shading are allowed only here.
+   Sizes use cqi (the stage is the container) so the scene scales as one piece. */
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 10 / 9;
+  width: 100%;
+  min-width: 0;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 58%, var(--sky-3) 100%);
+  isolation: isolate;
+}
+
+.stage__sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(18cqi 6cqi at 18% 36%, rgba(255, 255, 255, 0.34), transparent 70%),
+    radial-gradient(22cqi 7cqi at 82% 46%, rgba(255, 255, 255, 0.3), transparent 70%),
+    radial-gradient(14cqi 5cqi at 60% 22%, rgba(255, 255, 255, 0.22), transparent 70%);
+}
+
+/* Parallax: .px layers move by --d px with the pointer */
+.px {
+  translate: calc(var(--px, 0) * var(--d, 0) * 1px) calc(var(--py, 0) * var(--d, 0) * 1px);
+  transition: translate 0.35s var(--ease);
+}
+
+
+/* Ghost marquee */
+.ghost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 23cqi;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 98%);
+  mask-image: linear-gradient(180deg, #000 35%, transparent 98%);
+}
+
+.ghost__track {
+  display: flex;
+  width: max-content;
+  animation: drift 80s linear infinite;
+  font: 300 30cqi/1 var(--font-display);
+  font-stretch: 62%;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.34);
+  white-space: nowrap;
+}
+
+.ghost__track span { padding-right: 3cqi; }
+
+@keyframes drift {
+  to { transform: translateX(-50%); }
+}
+
+/* Name lockup */
+.name {
+  position: absolute;
+  z-index: 4;
+  top: 4cqi;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--white);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.name small { display: block; margin-bottom: 0.6cqi; font: italic 400 3.2cqi/1 var(--font-serif); }
+
+.name strong {
+  display: block;
+  font: 600 10cqi/0.95 var(--font-serif);
+  letter-spacing: -0.01em;
+  text-shadow: 0.55cqi 0.55cqi 0 var(--ink);
+}
+
+/* Pedestal */
+.pedestal {
+  position: absolute;
+  z-index: 2;
+  left: 7%;
+  right: 7%;
+  bottom: 0;
+  height: 21cqi;
+  border-radius: 3cqi 3cqi 0 0;
+  background:
+    linear-gradient(rgba(123, 83, 244, 0.14) 1px, transparent 1px) 0 0 / 3.2cqi 3.2cqi,
+    linear-gradient(90deg, rgba(123, 83, 244, 0.14) 1px, transparent 1px) 0 0 / 3.2cqi 3.2cqi,
+    linear-gradient(180deg, #ffffff, #f4eeff);
+  box-shadow: inset 0 0.6cqi 0 rgba(255, 255, 255, 0.9), 0 -1cqi 3cqi rgba(80, 40, 180, 0.18);
+}
+
+/* ---------- CSS scene (fallback when WebGL is off or still loading) ---------- */
+.scene {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 18cqi;
+  width: 58cqi;
+  aspect-ratio: 1.34 / 1;
+  translate: -50% 0;
+}
+
+.scene > *,
+.mon > *,
+.bezel > *,
+.screen > *,
+.base > *,
+.bot > * {
+  position: absolute;
+}
+
+.wing {
+  top: 46%;
+  width: 34%;
+  height: 30%;
+  z-index: 0;
+  background: linear-gradient(160deg, #e65ce8, #9c3fd0);
+  border-radius: 34% 66% 58% 42% / 50% 40% 60% 50%;
+}
+
+.wing.l { left: -3%; rotate: -12deg; }
+.wing.r { right: -3%; rotate: 12deg; scale: -1 1; }
+
+.mon {
+  z-index: 2;
+  left: 10%;
+  top: 0;
+  width: 80%;
+  height: 68%;
+  border-radius: 9% / 12%;
+  background: linear-gradient(150deg, #b6ceff 0%, #7f97f2 55%, #6a78e4 100%);
+  box-shadow:
+    inset 0 -1.6cqi 2.4cqi rgba(40, 40, 150, 0.38),
+    inset 0 1.2cqi 1.8cqi rgba(255, 255, 255, 0.65),
+    0 2.4cqi 3.6cqi rgba(60, 30, 160, 0.32);
+}
+
+.bezel {
+  inset: 8% 6% 14% 6%;
+  border-radius: 6% / 8%;
+  background: linear-gradient(160deg, #62749f, #3d4b7c);
+  box-shadow: inset 0 0.5cqi 1cqi rgba(0, 0, 0, 0.35);
+}
+
+.screen {
+  inset: 5%;
+  overflow: hidden;
+  border-radius: 4% / 6%;
+  background:
+    radial-gradient(7cqi 3cqi at 28% 24%, #fff, transparent 72%),
+    radial-gradient(6cqi 2.4cqi at 74% 18%, rgba(255, 255, 255, 0.9), transparent 72%),
+    linear-gradient(180deg, #52b4ff 0%, #bfe8ff 62%, #8fd36a 62.5%, #5fb94a 100%);
+}
+
+.win {
+  left: 10%;
+  right: 10%;
+  top: 18%;
+  bottom: 16%;
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  padding: 11% 3% 3%;
+  background: var(--white);
+  border: 0.35cqi solid #222;
+  border-radius: 0.8cqi;
+  box-shadow: 0.5cqi 0.5cqi 0 rgba(0, 0, 0, 0.25);
+}
+
+.win::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 14%;
+  background: #d9d9de;
+  border-bottom: 0.25cqi solid #222;
+}
+
+.win__face {
+  position: static !important;
+  flex: none;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1;
+  background: #efeaff;
+  border: 0.25cqi solid #222;
+  image-rendering: pixelated;
+}
+
+.win b { position: static !important; display: grid; gap: 0.4cqi; font: 800 2.3cqi/1.1 var(--font-display); }
+.win__cmd { font: 700 1.3cqi/1 var(--font-mono); color: var(--text-soft); }
+
+.knob {
+  right: -2.2%;
+  width: 6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 -0.5cqi 0.8cqi rgba(0, 0, 0, 0.25), inset 0 0.3cqi 0.5cqi rgba(255, 255, 255, 0.6);
+}
+
+.knob.a { top: 24%; background: #ff7aa8; }
+.knob.b { top: 42%; width: 7.5%; background: #ffc83d; }
+
+.neck {
+  z-index: 1;
+  left: 37%;
+  top: 66%;
+  width: 26%;
+  height: 8%;
+  background: linear-gradient(180deg, #8fa6f5, #6f86e8);
+}
+
+.base {
+  z-index: 4;
+  left: 16%;
+  top: 71%;
+  width: 68%;
+  height: 29%;
+  border-radius: 12% / 30%;
+  background: linear-gradient(170deg, #c3d6ff, #7f9cf5 70%, #6f86e8);
+  box-shadow:
+    inset 0 -1.2cqi 2cqi rgba(40, 40, 150, 0.35),
+    inset 0 1cqi 1.4cqi rgba(255, 255, 255, 0.65),
+    0 1.4cqi 2cqi rgba(60, 30, 160, 0.3);
+}
+
+.slot {
+  left: 9%;
+  right: 9%;
+  top: 50%;
+  height: 16%;
+  border-radius: 999px;
+  background: #2c50e0;
+  box-shadow: inset 0 0.5cqi 0.8cqi rgba(0, 0, 0, 0.4);
+}
+
+.print {
+  left: 50%;
+  top: 14%;
+  translate: -50% 0;
+  padding: 0.55cqi 1.2cqi;
+  background: var(--pink);
+  color: var(--ink);
+  border: 0.3cqi solid var(--ink);
+  box-shadow: 0.4cqi 0.4cqi 0 var(--ink);
+  font: 700 max(9px, 1.35cqi)/1 var(--font-mono);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: translate 0.12s var(--ease), box-shadow 0.12s var(--ease);
+}
+
+.print:hover,
+.print:focus-visible {
+  translate: calc(-50% + 0.3cqi) 0.3cqi;
+  box-shadow: 0.1cqi 0.1cqi 0 var(--ink);
+}
+
+.paper {
+  z-index: 1;
+  left: 24%;
+  top: 74%;
+  width: 52%;
+  height: 24%;
+  display: grid;
+  gap: 0.7cqi;
+  align-content: start;
+  padding: 1.4cqi;
+  background: var(--white);
+  border: 0.3cqi solid var(--ink);
+  transition: transform 0.6s var(--ease);
+}
+
+.paper i { display: block; height: 0.5cqi; background: var(--ink); opacity: 0.85; }
+.paper i:nth-child(2) { width: 70%; }
+.paper i:nth-child(3) { width: 85%; opacity: 0.35; }
+
+.scene:has(.print:hover) .paper,
+.scene:has(.print:focus-visible) .paper {
+  transform: translateY(78%);
+}
+
+/* Desk robot (nod to the ATmega32 companion bot) with OLED eyes */
+.bot {
+  z-index: 5;
+  left: -3%;
+  bottom: 2%;
+  width: 17%;
+  aspect-ratio: 1.1;
+  border-radius: 22%;
+  background: linear-gradient(150deg, #fff1f6, #ffb3c8 60%, #f08aa8);
+  box-shadow:
+    inset 0 -1cqi 1.4cqi rgba(150, 30, 80, 0.35),
+    inset 0.6cqi 0.6cqi 1cqi rgba(255, 255, 255, 0.6),
+    0 1cqi 1.6cqi rgba(90, 20, 80, 0.3);
+}
+
+.bot__face {
+  left: 12%;
+  right: 12%;
+  top: 16%;
+  height: 52%;
+  border-radius: 18%;
+  background: #1c1530;
+  box-shadow: inset 0 0.4cqi 0.6cqi rgba(0, 0, 0, 0.5);
+}
+
+.eye {
+  position: absolute;
+  top: 20%;
+  width: 34%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.eye:nth-of-type(1) { left: 10%; }
+.eye:nth-of-type(2) { right: 10%; }
+
+.pupil {
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #1a1018;
+  transition: translate 0.12s linear;
+}
+
+.bot__antenna {
+  left: 46%;
+  top: -14%;
+  width: 8%;
+  height: 16%;
+  background: #f08aa8;
+}
+
+.bot__antenna::after {
+  content: '';
+  position: absolute;
+  left: -60%;
+  top: -60%;
+  width: 220%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c4f053;
+}
+
+.dip {
+  z-index: 5;
+  right: -4%;
+  bottom: 1%;
+  width: 22%;
+  height: 9%;
+  display: grid;
+  place-items: center;
+  border-radius: 0.6cqi;
+  background: linear-gradient(180deg, #34313f, #1f1d26);
+  box-shadow: 0 1cqi 1.4cqi rgba(30, 20, 60, 0.35);
+}
+
+/* Legs along the bottom edge */
+.dip::after {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 100%;
+  height: 0.9cqi;
+  background: repeating-linear-gradient(90deg, #cfd2dc 0 0.6cqi, transparent 0.6cqi 1.25cqi);
+}
+
+.dip b {
+  font: 700 max(7px, 1.2cqi)/1 var(--font-mono);
+  color: #e9e6f2;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 900px) {
+  .stage { aspect-ratio: 1 / 1.05; }
+}
+
+/* ---------- 3D layer. Hidden until the WebGL scene has rendered its first frame ---------- */
+.stage__gl {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.print3d { display: none; }
+
+.stage[data-threed='true'] { cursor: grab; touch-action: pan-y; }
+.stage[data-threed='true'] .stage__gl { display: block; }
+.stage[data-threed='true'] .scene,
+.stage[data-threed='true'] .pedestal { display: none; }
+
+.stage[data-threed='true'] .print3d {
+  display: block;
+  position: absolute;
+  z-index: 5;
+  translate: -50% -50%;
+  color: transparent;
+  font-size: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.stage[data-threed='true'] .print3d:focus-visible {
+  outline: var(--bw) solid var(--ink);
+  outline-offset: 4px;
+}

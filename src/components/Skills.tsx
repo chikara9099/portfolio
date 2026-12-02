@@ -1,16 +1,25 @@
+import { ArrowRight } from 'lucide-react';
 import { SKILLS } from '../data/content';
-import { SpecSection } from './SpecSection';
 
-/** Spec-sheet rows: category on the left, the skills as plain text on the right. */
 export const Skills = () => (
-  <SpecSection id="skills" title="Technical skills">
-    <dl className="spec__rows">
-      {SKILLS.map((category) => (
-        <div key={category.label} className="spec__row">
-          <dt className="spec__row-label">{category.label}</dt>
-          <dd className="spec__row-value">{category.skills.join(', ')}</dd>
+  <section id="skills" className="row skills">
+    <div className="cell cell--purple side-label">
+      <h2 className="h-section">Skills</h2>
+      <ArrowRight size={14} strokeWidth={2.5} aria-hidden />
+    </div>
+    <div className="skills__groups">
+      {SKILLS.map((group) => (
+        <div key={group.label} className="cell cell--paper skills__group">
+          <h3 className="label">{group.label}</h3>
+          <ul className="chips">
+            {group.skills.map((s) => (
+              <li key={s} className="chip">
+                {s}
+              </li>
+            ))}
+          </ul>
         </div>
       ))}
-    </dl>
-  </SpecSection>
+    </div>
+  </section>
 );

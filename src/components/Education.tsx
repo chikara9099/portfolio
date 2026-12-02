@@ -1,16 +1,18 @@
-import { useState } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { lazy, Suspense, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { EDUCATION } from '../data/content';
-import { CourseworkModal } from './CourseworkModal';
 import { COURSEWORK_DETAILS } from '../data/courseworkDetails';
 import type { CourseDetail } from '../data/courseworkDetails';
-import { SpecSection } from './SpecSection';
-import './Education.css';
+
+// Modal (and framer-motion with it) loads on first open
+const CourseworkModal = lazy(() => import('./CourseworkModal'));
 
 export const Education = () => {
   const [selectedCourse, setSelectedCourse] = useState<CourseDetail | null>(null);
+  const [modalLoaded, setModalLoaded] = useState(false);
 
   const openCourse = (courseName: string) => {
+    setModalLoaded(true);
     setSelectedCourse(
       COURSEWORK_DETAILS[courseName] || {
         title: courseName,
@@ -22,47 +24,45 @@ export const Education = () => {
   };
 
   return (
-    <>
-      <SpecSection id="education" title="Education">
-        <div className="spec__block">
-          <h3 className="spec__subhead">{EDUCATION.institution}</h3>
-          <p className="edu__degree">{EDUCATION.degree}</p>
+    <section id="education" className="row xp">
+      <div className="cell cell--purple side-label">
+        <h2 className="h-section">Education</h2>
+        <ArrowRight size={14} strokeWidth={2.5} aria-hidden />
+      </div>
 
-          <dl className="spec__facts">
-            <div className="spec__fact">
-              <dt className="spec__fact-label">CGPA</dt>
-              <dd className="spec__fact-value">{EDUCATION.cgpa}</dd>
-            </div>
-            <div className="spec__fact">
-              <dt className="spec__fact-label">Graduation</dt>
-              <dd className="spec__fact-value">{EDUCATION.graduation}</dd>
-            </div>
-            <div className="spec__fact">
-              <dt className="spec__fact-label">Location</dt>
-              <dd className="spec__fact-value">{EDUCATION.location}</dd>
-            </div>
-          </dl>
+      <div className="cell stack">
+        <div className="stack" style={{ gap: 8 }}>
+          <h3 className="h-card">{EDUCATION.institution}</h3>
+          <p className="copy">
+            {EDUCATION.degree} · {EDUCATION.location}
+          </p>
         </div>
-
-        <div className="spec__block">
-          <div className="edu__course-head">
-            <h3 className="spec__subhead">Key coursework</h3>
-            <p className="edu__hint">Select a course to see what it covered and what I built</p>
-          </div>
-          <ul className="edu__courses">
+        <div className="stack" style={{ gap: 12 }}>
+          <h3 className="label">Key coursework · select one to see what it covered</h3>
+          <ul className="courses">
             {EDUCATION.coursework.map((course) => (
               <li key={course}>
-                <button type="button" className="edu__course" onClick={() => openCourse(course)}>
-                  <span>{course}</span>
-                  <ChevronRight size={16} strokeWidth={2} aria-hidden />
+                <button type="button" className="btn btn--sm" onClick={() => openCourse(course)}>
+                  {course}
+                  <ArrowRight size={12} strokeWidth={2.5} aria-hidden />
                 </button>
               </li>
             ))}
           </ul>
         </div>
-      </SpecSection>
+      </div>
 
-      <CourseworkModal course={selectedCourse} onClose={() => setSelectedCourse(null)} />
-    </>
+      <div className="cell cell--lime cell--grid big-stat">
+        <span className="label">CGPA</span>
+        <span className="h-display">{EDUCATION.cgpa.split(' ')[0]}</span>
+        <span className="label">Out of 4.00 · {EDUCATION.graduation}</span>
+      </div>
+
+      {modalLoaded && (
+        <Suspense fallback={null}>
+          <CourseworkModal course={selectedCourse} onClose={() => setSelectedCourse(null)} />
+        </Suspense>
+      )}
+    </section>
   );
 };

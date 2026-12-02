@@ -169,3 +169,8 @@ export const ProjectViewer = ({ title, images, index, layoutId, onClose, onNavig
     </motion.div>
   );
 };
+
+/** Lazy-loaded entry: keeps framer-motion out of the initial bundle. */
+export default function ProjectViewerLayer({ open, ...props }: ProjectViewerProps & { open: boolean }) {
+  return <AnimatePresence>{open && <ProjectViewer key={props.title} {...props} />}</AnimatePresence>;
+}

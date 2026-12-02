@@ -85,9 +85,9 @@ export const CourseworkModal = ({ course, onClose }: CourseworkModalProps) => {
             ref={dialogRef}
             className="coursework-modal"
             onClick={(e) => e.stopPropagation()}
-            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, filter: 'blur(6px)' }}
-            animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1, filter: 'blur(0px)' }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, filter: 'blur(6px)' }}
+            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+            animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
             transition={reduced ? fade : springSlow}
           >
             {/* Header */}
@@ -142,3 +142,5 @@ export const CourseworkModal = ({ course, onClose }: CourseworkModalProps) => {
     </AnimatePresence>
   );
 };
+
+export default CourseworkModal;

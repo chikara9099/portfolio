@@ -1,22 +1,31 @@
+import { ArrowRight } from 'lucide-react';
 import { LEADERSHIP, RESEARCH_INTERESTS } from '../data/content';
-import { SpecSection } from './SpecSection';
-import './LeadershipResearch.css';
 
 export const LeadershipResearch = () => (
-  <SpecSection id="leadership-research" title="Leadership and research">
-    <div className="spec__block">
-      <h3 className="spec__subhead">{LEADERSHIP.organization}</h3>
-      <p className="lead__role">{LEADERSHIP.role}</p>
-      <p className="lead__desc">{LEADERSHIP.description}</p>
+  <section id="leadership-research" className="row xp">
+    <div className="cell cell--pink side-label">
+      <h2 className="h-section">Leadership</h2>
+      <ArrowRight size={14} strokeWidth={2.5} aria-hidden />
     </div>
-
-    <div className="spec__block">
-      <h3 className="spec__subhead">Research interests</h3>
-      <ul className="lead__interests">
-        {RESEARCH_INTERESTS.map((interest) => (
-          <li key={interest}>{interest}</li>
+    <div className="cell">
+      <div className="timeline">
+        <div className="job">
+          <h3 className="h-card">
+            {LEADERSHIP.role} <span style={{ color: 'var(--purple)' }}>•</span> {LEADERSHIP.organization}
+          </h3>
+          <p className="copy">{LEADERSHIP.description}</p>
+        </div>
+      </div>
+    </div>
+    <div className="cell cell--paper stack">
+      <h3 className="h-section">Research interests</h3>
+      <ul className="chips">
+        {RESEARCH_INTERESTS.map((r) => (
+          <li key={r} className="chip">
+            {r}
+          </li>
         ))}
       </ul>
     </div>
-  </SpecSection>
+  </section>
 );
