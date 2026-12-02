@@ -704,9 +704,32 @@ a {
 }
 
 /* ---------- Responsive ---------- */
+
+/* Small laptops: three columns squeeze the middle one, so the side
+   panels drop under the content and become strips */
+@media (max-width: 1100px) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+
+  .certs { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .certs > .h-section { grid-column: 1 / -1; }
+
+  .xp,
+  .split,
+  .skills { grid-template-columns: 200px minmax(0, 1fr); }
+  .side-label .h-section { font-size: clamp(1rem, 1.9cqi, 1.3rem); }
+  .xp > .cell:nth-child(3) { grid-column: 1 / -1; }
+
+  .big-stat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 20px;
+  }
+}
+
+/* Tablets and phones: one column; section titles become slim bars */
 @media (max-width: 900px) {
   .hero-row,
-  .work,
   .xp,
   .split,
   .skills,
@@ -714,12 +737,21 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .xp > .cell:nth-child(3) { grid-column: auto; }
+
   .skills__groups,
   .projects {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .side-label { padding-block: 20px; }
+  .side-label {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+  }
+
+  .side-label svg { rotate: 90deg; }
 
   .bar { grid-template-columns: minmax(0, 1fr) auto; }
   .bar__nav { display: none !important; }
@@ -729,6 +761,36 @@ a {
 
   .foot { grid-template-columns: minmax(0, 1fr); }
   .foot > * { justify-content: center; }
+}
+
+/* Phones */
+@media (max-width: 560px) {
+  .cell { padding: 24px 16px; }
+  .side-label { padding: 16px; }
+
+  .intro { gap: 20px; }
+  .intro .btns { gap: 12px; }
+  .intro .btns .btn { flex: 1 1 100%; justify-content: center; }
+
+  .projects { gap: 20px; }
+  .project__frame { padding: 12px; }
+  .project__body { padding: 16px; }
+
+  .certs { grid-template-columns: minmax(0, 1fr); }
+
+  /* Courses flow as a wrap of natural-width buttons instead of a 12-row list */
+  .courses { display: flex; flex-wrap: wrap; gap: 8px; }
+  .courses li { flex: 1 1 auto; }
+  .courses .btn { gap: 8px; padding: 8px 10px; }
+
+  .facts { grid-template-columns: minmax(0, 1fr); }
+
+  .cta { min-height: 0; padding-bottom: 56px; }
+  .sticker { width: 84px; height: 84px; right: -20px; bottom: -20px; }
+
+  .contact-item__label { display: none; }
+
+  .foot > * { padding: 12px 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

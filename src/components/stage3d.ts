@@ -513,9 +513,11 @@ export function mountStage3D(
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const dist = Math.max(4.5 / (halfFov * camera.aspect), 3.5 / halfFov);
+    // Narrow panels crop the pedestal ends so the objects read bigger
+    const fitW = w < 560 ? 3.75 : 4.5;
+    const dist = Math.max(fitW / (halfFov * camera.aspect), 4.05 / halfFov);
     camera.position.set(0, 4.4, dist);
-    camera.lookAt(0, 2.45 + (w < 520 ? 0.3 : 0), 0);
+    camera.lookAt(0, 2.45 + (w < 560 ? 0.45 : 0), 0);
     camera.updateProjectionMatrix();
     kick();
   };

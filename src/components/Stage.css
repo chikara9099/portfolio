@@ -5,11 +5,18 @@
   position: relative;
   overflow: hidden;
   container-type: inline-size;
-  aspect-ratio: 10 / 9;
   width: 100%;
   min-width: 0;
   background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 58%, var(--sky-3) 100%);
   isolation: isolate;
+}
+
+/* Minimum height as a share of the width; the grid row can still stretch the panel taller,
+   so it never leaves a gap next to a long intro column */
+.stage::before {
+  content: '';
+  display: block;
+  padding-top: 90%;
 }
 
 .stage__sky {
@@ -387,8 +394,21 @@
   letter-spacing: 0.04em;
 }
 
+/* Tablets: a wide panel instead of a near-square one that fills the screen */
 @media (max-width: 900px) {
-  .stage { aspect-ratio: 1 / 1.05; }
+  .stage::before { padding-top: 75%; }
+  .scene { width: 46cqi; bottom: 13cqi; }
+  .pedestal { height: 16cqi; }
+  .name strong { font-size: 8.5cqi; }
+}
+
+/* Phones: taller panel, bigger scene */
+@media (max-width: 560px) {
+  .stage::before { padding-top: 108%; }
+  .scene { width: 72cqi; bottom: 15cqi; }
+  .name { top: 6cqi; }
+  .name small { font-size: 4.4cqi; }
+  .name strong { font-size: 13cqi; }
 }
 
 /* ---------- 3D layer. Hidden until the WebGL scene has rendered its first frame ---------- */
